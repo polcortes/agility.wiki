@@ -1,0 +1,20 @@
+L'API està creada en NodeJS fent ús d'Express i ws per a control·lar les trucades POST i les connexions de WebSockets.
+
+
+
+### Trucades de l'API:
+| URL | PARÀMETRES | RESPOSTA | DESCRIPCIÓ |
+|---|---|---|---|
+|/login| email:String<br>password:String | {<br> status: "OK" \|\| "KO",<br> result: String,<br> token?: String <br>} | Inicia sessió i retorna el token de sessió de l'usuari. Si la contrasenya o el nom d'usuari no són correctes, retorna l'error corresponent en comptes del token. |
+|/register | email:String<br>username:String<br>password:String| {<br> status: "OK" \|\| "KO",<br> result: String,<br> token?: String <br>} | Es registra un nou usuari i retorna el seu token de sessió. Si l'usuari ja existeix, retorna un missatge d'error. |
+| /googleLogin  | email:String<br>name:String | {<br> status: "OK" \|\| "KO",<br> result: String,<br> token?: String <br>} | Inicia sessió (o es registra si l'usuari mai s'ha logejat) després a partir del widget de Login amb comptes de Google. |
+|/getProjects| token:String | {<br> status: "OK" \|\| "KO",<br> result: Array \|\| String <br>} | Rep un token de sessió i retorna tots els projectes disponibles per a l'usuari amb aquest token. Si no es troba cap usuari, retorna un missatge de error. |
+|/getUser|token:String|{<br> status: "OK" \|\| "KO",<br> result: Object \|\| String <br>} | Rep un token de sessió i retorna les dades de l'usuari amb aquest token. Si no es troba cap usuari, retorna un missatge de error. |
+|/getProject|token:String<br>projectID:String |{<br> status: "OK" \|\| "KO",<br> result: Object \|\| String <br>} | Rep un token de sessió i un ID de projecte i retorna les dades del projecte corresponent. Si el token no correspon a cap usuari o no existeix cap projecte amb l'ID donat, retorna un missatge d'error corresponent.|
+|/createProject|token:String<br>title:String | {<br> status: "OK" \|\| "KO",<br> result: String <br>} | Rep un token de sessió i un títol, crea un projecte amb aquest títol i l'usuari corresponent al token com a creador, i retorna l'ID del projecte creat. Si el token no correspon a cap usuari o l'usuari ja ha creat un projecte amb el mateix nom, retorna el missatge d'error corresponent.|
+|/inviteToProject|token:String<br>projectID:String<br>email:String | {<br> status: "OK" \|\| "KO",<br> result: String <br>} | Rep un token de sessió, un ID de projecte i un email i envia una invitació a colaborar en el projecte per correu electrònic a l'adreça indicada. Retorna OK i un missatge de confirmació si es realitza l'invitació correctament o un missatge d'error corresponent si el token no pertany a cap usuari o no existeix cap projecte amb l'ID donat.|
+|/createSprintBoard|token:String<br>projectID:String<br>newName:String|{<br> status: "OK" \|\| "KO",<br> result: String <br>} | Rep un token de sessió, un ID de projecte i un nom i crea un Sprint al projecte donat amb el nom donat. Retorna OK i un missatge de confirmació si es realitza l'invitació correctament o un missatge d'error corresponent si el token no pertany a cap usuari, no existeix cap projecte amb l'ID donat o ja existeix un Sprint al projecte amb aquest nom. |
+|/getSprintBoards|token:String<br>projectID:String|{<br> status: "OK" \|\| "KO",<br> result: Array \|\| String <br>} | Rep un token de sessió i un ID de projecte i retorna les dades de tots els Sprints que conté el projecte donat. Retorna un missatg d'error si no es troba cap usuari amb aquest token o no es troba cap projecte amb aquest ID.
+|/editSprintBoard|token:String<br>projectID:String<br>oldName:String<br>newName:String|{<br> status: "OK" \|\| "KO",<br> result: String <br>} | Rep un token de sessió, un ID de projecte, el nom d'un Sprint i el nou nom d'aquest i actualitza el Sprint corresponent. Retorna un missatge de error corresponent si el nou nom està en ús en el mateix projecte, no es troba cap usuari amb el token donat o no es troba cap projecte amb l'ID donat.|
+|/deleteSprintBoard|token:String<br>projectID:String<br>name:String|{<br> status: "OK" \|\| "KO",<br> result: String <br>}| Rep un token de sessió, un ID de projecte,
+
