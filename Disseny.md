@@ -1,4 +1,4 @@
-## Paleta de colors:
+## Paleta de colors
 Els colors utilitzats són els següents:
 - Mode fosc:
   - Color primari: #0F0C11
@@ -13,13 +13,13 @@ Els colors utilitzats són els següents:
 - Color d'accentuació: #4F46E5
 
 
-## Tipografies:
+## Tipografies
 Les tipografies utilitzades són les següents:
 - Títols: Barlow
 - Subtítols: Source Sans 3
 - Contingut: Montserrat
 
 
-## Wireframes:
+## Wireframes
 Pots accedir als Wireframes fent click a aquesta imatge:
 [![Wireframes](https://github.com/polcortes/agility/assets/122600020/e9672e71-124d-4ea9-b759-ecf5ec19e32c)](https://www.figma.com/design/FfNdJNA1KbByW4OcRHEfKL/Untitled?node-id=0%3A1&t=FMnD3FTDJOcuHoBl-1)
